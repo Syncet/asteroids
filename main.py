@@ -3,6 +3,7 @@ from constants import *
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import*
+import sys
 
 
 def main():
@@ -15,7 +16,7 @@ def main():
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
-    
+
     Player.containers = (updatable, drawable)
     player = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
     
@@ -25,7 +26,7 @@ def main():
     
     AsteroidField.containers = (updatable)
     asteroid_field = AsteroidField()
-    
+    #GAME LOOP V
     while True:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -35,6 +36,11 @@ def main():
             thing.draw(screen)
         for thing in updatable:
             thing.update(dt)
+        for thing in asteroids:
+            if thing.collision(player) is True:
+                print("Game Over!")
+                sys.exit()
+
         pygame.display.flip()
         dt = clock.tick(60) / 1000
    
